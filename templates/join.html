@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Join Flat - Flatmate App{% endblock %}
+
+{% block content %}
+<div class="max-w-md mx-auto bg-white rounded-lg shadow-md p-6">
+    <h2 class="text-2xl font-bold text-gray-900 mb-6">Join Your Flat</h2>
+    
+    {% if not token %}
+    <div class="mb-6 p-4 bg-blue-50 border border-blue-200 rounded-md">
+        <h3 class="text-sm font-medium text-blue-800 mb-2">Need an invite token?</h3>
+        <p class="text-sm text-blue-700">Ask your flatmate for the invite token, or check the console where the app is running.</p>
+    </div>
+    {% endif %}
+    
+    <form method="POST" action="{{ url_for('join_flat', token=token) }}">
+        <div class="mb-4">
+            <label for="name" class="block text-sm font-medium text-gray-700 mb-2">Your Name</label>
+            <input type="text" 
+                   id="name" 
+                   name="name" 
+                   required 
+                   class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                   placeholder="Enter your name">
+        </div>
+        
+        <button type="submit" 
+                class="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition duration-150 ease-in-out">
+            Join Flat
+        </button>
+    </form>
+</div>
+{% endblock %}
